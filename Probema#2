@@ -1,0 +1,73 @@
+# ==============================================================================
+# Universidad Nacional Abierta y a Distancia (UNAD)
+# Curso: Fundamentos de Programación (Código: 213022)
+# Fase 5 - Evaluación Final POA - Problema 2
+# Estudiante: Carlos Arboleda 
+# ==============================================================================
+
+def calcular_precio_final(producto, categoria_objetivo, umbral_precio):
+    """Calcula el precio final de un producto aplicando un 15% de descuento
+
+    si pertenece a la categoría objetivo y supera el umbral establecido.
+    """
+    nombre, categoria, precio_base = producto
+
+    if categoria.lower() == categoria_objetivo.lower() and precio_base > umbral_precio:
+        descuento = precio_base * 0.15
+        precio_final = precio_base - descuento
+    else:
+        precio_final = precio_base
+
+    return precio_final
+
+
+def generar_reporte_promociones(menu, categoria_objetivo, umbral_precio):
+    """Recorre la matriz del menú y muestra el informe de precios base y finales."""
+    print("=" * 68)
+    print(f"{'REPORTE DE PROMOCIONES DEL MENÚ':^68}")
+    print("=" * 68)
+    print(
+        f"Condición de descuento (15%): Categoría '{categoria_objetivo}' y Precio > ${umbral_precio:,.0f}"
+    )
+    print("-" * 68)
+    print(f"{'Producto':<28} {'Precio Base':>16} {'Precio Final':>18}")
+    print("-" * 68)
+
+    for producto in menu:
+        nombre = producto[0]
+        precio_base = producto[2]
+        precio_final = calcular_precio_final(
+            producto, categoria_objetivo, umbral_precio
+        )
+
+        print(f"{nombre:<28} ${precio_base:>14,.0f} ${precio_final:>16,.0f}")
+
+    print("=" * 68)
+
+
+
+def main():
+    # Matriz del menú con al menos 6 productos de diferentes categorías
+    # Formato por fila: [Nombre del producto, Categoría, Precio base]
+    menu_restaurante = [
+        ["Ceviche de Camarón", "Entradas", 24000],
+        ["Patacones con Hogao", "Entradas", 14000],
+        ["Churrasco Argentino", "Platos Fuertes", 42000],
+        ["Pechuga Gratinada", "Platos Fuertes", 28000],
+        ["Arroz con Pollo", "Platos Fuertes", 22000],
+        ["Limonada de Coco", "Bebidas", 11000],
+        ["Cheesecake de Maracuyá", "Postres", 15000],
+    ]
+
+    # Parámetros previamente definidos para la promoción
+    CATEGORIA_PROMOCION = "Platos Fuertes"
+    UMBRAL_PRECIO = 25000
+
+    # Ejecución del módulo de reporte
+    generar_reporte_promociones(
+        menu_restaurante, CATEGORIA_PROMOCION, UMBRAL_PRECIO
+    )
+
+
+if __name__ == "__main__":
+    main()
